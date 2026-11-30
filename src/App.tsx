@@ -9,6 +9,42 @@ const models = [
 ]
 const points = [{ x: 225, y: 154, model: 3, id: '01' }, { x: 423, y: 154, model: 1, id: '02' }, { x: 620, y: 154, model: 0, id: '03' }, { x: 423, y: 303, model: 1, id: '04' }, { x: 620, y: 303, model: 4, id: '05' }, { x: 225, y: 405, model: 0, id: '06' }, { x: 423, y: 405, model: 2, id: '07' }, { x: 620, y: 405, model: 1, id: '08' }]
 
+// «Por qué Smartlock»: todo sale de las fichas técnicas del catálogo Smartlock.
+const advantages = [
+  { title: 'Modular y en embalaje plano', text: 'Paneles laterales, base, marco y tapa se unen con clips: viajan apilados en plano y se montan en obra sin maquinaria pesada. La Rhi-Node 1000 crece en altura con paneles de extensión de 150 mm.', facts: ['Montaje con clips', 'Altura ampliable'] },
+  { title: 'Se instala sobre los ductos existentes', text: 'Las entradas partidas permiten colocar la cámara sobre conductos ya tendidos, sin cortar ni reinstalar cable. Las entradas vienen selladas con troquel y se abren solo donde hacen falta.', facts: ['Entradas partidas', 'Troquel sellado'] },
+  { title: 'Materiales que no se corroen', text: 'Poliéster reforzado con 30 % de fibra de vidrio (GRP/SMC) estabilizado UV, placas termoplásticas, clips ABS y piezas metálicas de acero inoxidable 304. Ligera de manipular: la Rhi-Node 300 pesa 4,5 kg y ninguna pieza de la Compact 600 supera los 7 kg.', facts: ['GRP/SMC · 30 % fibra', 'Inox 304'] },
+  { title: 'Resistencia certificada', text: 'Ensayadas según ANSI/SCTE 77 hasta TIER 22, EN124 Clase B125 y SANS 558 Heavy Duty. La DUFDC-001 es estanca IP68 y cada unidad pasa una prueba de aire presurizado en fábrica.', facts: ['Hasta TIER 22', 'IP68'] },
+  { title: 'Acceso bajo control', text: 'Cierre mecánico codificado de serie y cerradura mecatrónica operada con Smartkey como opción. Tapa con relieve antideslizante y área de marca personalizable.', facts: ['Cierre codificado', 'Smartkey'] },
+  { title: 'Monitorización IoT', text: 'Sensor ambiental que mide vibración e impacto, luz, temperatura y humedad, y genera alarmas al superar umbrales. Las alarmas se cruzan con el control de acceso para eliminar falsos positivos. Identificación única y posicionamiento GPS automático opcionales.', facts: ['NB-IoT', 'GPS · RFID'] },
+  { title: 'Fibra ordenada toda la vida útil', text: 'Soportes para reserva de cable (4 por cámara) y kits de gestión de fibra. La reserva se guarda por encima de los ductos para no obstruir las entradas, y se pueden añadir cables en cualquier momento.', facts: ['4 soportes de reserva', 'Ampliación sin obra'] },
+  { title: 'Fabricación con calidad asegurada', text: 'Todos los componentes se fabrican y prueban en una fábrica certificada ISO 9001, con 15 años de garantía del fabricante en toda la familia.', facts: ['ISO 9001', '15 años de garantía'] },
+]
+const keyFigures = [
+  { value: '15', unit: 'años', label: 'de garantía del fabricante' },
+  { value: 'TIER 22', unit: '', label: 'resistencia máxima ANSI/SCTE 77' },
+  { value: 'IP68', unit: '', label: 'estanqueidad en la DUFDC-001' },
+  { value: '30', unit: '%', label: 'de fibra de vidrio en el GRP' },
+]
+// true = de serie · 'opt' = opcional · false = no disponible
+const featureRows: { label: string; values: (string | boolean)[] }[] = [
+  { label: 'Resistencia', values: ['TIER 8', 'TIER 8', 'B125 · TIER 15–22', 'TIER 22', 'B125 · TIER 22 · IP68'] },
+  { label: 'Cierre mecánico codificado', values: [true, true, true, true, false] },
+  { label: 'Cerradura mecatrónica', values: [false, 'opt', 'opt', 'opt', true] },
+  { label: 'Sensor IoT ambiental', values: [false, false, 'opt', 'opt', true] },
+  { label: 'Identificación y GPS', values: [false, 'opt', 'opt', 'opt', false] },
+  { label: 'Instalación sobre ductos existentes', values: [true, true, true, true, false] },
+  { label: 'Altura ampliable', values: [false, false, false, true, false] },
+  { label: 'Rack de 19” extraíble', values: [false, false, false, false, true] },
+]
+
+function FeatureCell({ value }: { value: string | boolean }) {
+  if (value === true) return <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#811710] text-xs text-white" aria-label="De serie">✓</span>
+  if (value === 'opt') return <span className="inline-flex rounded-full border border-[#c9aaa0] px-2 py-0.5 text-xs text-[#811710]">Opcional</span>
+  if (value === false) return <span className="text-[#c4b5ae]" aria-label="No disponible">—</span>
+  return <span className="text-xs font-medium">{value}</span>
+}
+
 function Arrow({ diagonal = false }: { diagonal?: boolean }) { return <span aria-hidden="true">{diagonal ? '↗' : '↗'}</span> }
 
 function Chamber({ small = false }: { small?: boolean }) {
@@ -140,7 +176,37 @@ export default function App() {
             <p className="mt-3 text-sm leading-5 text-[#70605a]">Datos del catálogo facilitado. Medidas con ≈ convertidas de pulgadas. Validar configuración y norma aplicable al proyecto.</p>
           </aside>
         </div>
-        <div id="why" className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e4d7cf] py-7 text-sm"><span className="font-medium">Menos trabajo en obra. Más confianza bajo tierra.</span><span className="text-[#70605a]">Pensado para ingeniería. Diseñado para durar.</span></div>
+      </section>
+      <section id="why" aria-labelledby="why-title" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 pb-20 pt-4 lg:px-16">
+        <div className="grid gap-8 border-t border-[#e4d7cf] pt-14 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+          <div><p className="mb-3 text-xs font-semibold uppercase tracking-[2px] text-[#811710]">Por qué Smartlock</p><h2 id="why-title" className="text-3xl font-medium tracking-[-1px] md:text-[39px] md:leading-[1.1]">Menos trabajo en obra.<br />Más confianza bajo tierra.</h2></div>
+          <p className="max-w-[520px] text-sm leading-7 text-[#70605a] lg:justify-self-end">Frente a un registro tradicional de hormigón, una cámara Smartlock llega prefabricada, se monta a mano sobre los ductos existentes y queda protegida, controlada y lista para crecer con la red.</p>
+        </div>
+
+        <dl className="mt-10 grid grid-cols-2 overflow-hidden rounded-2xl bg-[#811710] text-white lg:grid-cols-4">{keyFigures.map((f, i) => <div key={f.label} className={`p-6 md:p-8 ${i % 2 ? 'border-l border-white/15' : ''} ${i > 1 ? 'border-t border-white/15 lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
+          <dt className="sr-only">{f.label}</dt>
+          <dd><span className="text-3xl font-medium tracking-[-1px] text-[#f4c9a5] md:text-[42px]">{f.value}</span>{f.unit && <span className="ml-1 text-lg text-[#f4c9a5]">{f.unit}</span>}<p className="mt-2 text-sm text-white/80">{f.label}</p></dd>
+        </div>)}</dl>
+
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{advantages.map((a, i) => <article key={a.title} className="group flex flex-col rounded-xl border border-[#e4d7cf] bg-[#f5eee7] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c9aaa0] hover:bg-[#f3e5dc] hover:shadow-[0_18px_45px_rgba(83,34,28,.10)]">
+          <p className="text-xs font-semibold text-[#811710]">{String(i + 1).padStart(2, '0')}</p>
+          <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight">{a.title}</h3>
+          <p className="mt-3 flex-1 text-sm leading-6 text-[#70605a]">{a.text}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">{a.facts.map(f => <li key={f} className="rounded-full bg-[#faf7f2] px-3 py-1 text-xs font-medium text-[#302725]">{f}</li>)}</ul>
+        </article>)}</div>
+
+        <div className="mt-14">
+          <div className="flex flex-wrap items-end justify-between gap-3"><h3 className="text-2xl font-medium tracking-tight">Características por modelo</h3><p className="text-sm text-[#70605a]">✓ de serie · Opcional · — no disponible</p></div>
+          <div className="mt-5 overflow-x-auto rounded-xl border border-[#e4d7cf]">
+            <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+              <thead><tr className="bg-[#f3e5dc]"><th scope="col" className="p-4 font-semibold">Característica</th>{models.map(m => <th key={m.name} scope="col" className="p-4 text-center font-semibold">{m.name}</th>)}</tr></thead>
+              <tbody>{featureRows.map(r => <tr key={r.label} className="border-t border-[#e4d7cf] bg-[#faf7f2] transition-colors hover:bg-[#f5eee7]"><th scope="row" className="p-4 font-medium">{r.label}</th>{r.values.map((v, i) => <td key={i} className="p-4 text-center"><FeatureCell value={v} /></td>)}</tr>)}</tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-[#70605a]">Fuente: fichas técnicas Smartlock. La DUFDC-001 usa cerradura mecatrónica con Smartkey en lugar del cierre mecánico. Compact 600: TIER 22 según fecha de fabricación. Validar configuración y norma aplicable a cada proyecto.</p>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-[#e4d7cf] bg-[#f5eee7] p-6 md:p-8"><div><p className="text-lg font-semibold tracking-tight">Pensado para ingeniería. Diseñado para durar.</p><p className="mt-1 text-sm text-[#70605a]">Te ayudamos a elegir la cámara y la configuración adecuadas para tu red.</p></div><button onClick={() => setContact(true)} className="button-lift flex min-h-12 items-center gap-6 rounded-full bg-[#811710] px-6 text-sm text-white">Hablemos de tu proyecto <Arrow /></button></div>
       </section>
     </main>
     <footer className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-3 px-6 pb-8 text-xs text-[#70605a] lg:px-16"><span>© {new Date().getFullYear()} Smartlock. Infraestructura mejor conectada.</span><span>Fuente: catálogo Smartlock · Barrio e implantación ficticios</span></footer>
