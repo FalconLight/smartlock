@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&display=swap');
+@import 'tailwindcss';
+
+@layer base {
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf7f2;
+  }
+  html { scroll-behavior: smooth; }
+  button, a, [role='button'] { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes product-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(.5deg); }
+}
+
+@keyframes glow-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-60px, 45px, 0) scale(1.12); }
+}
+
+@keyframes pulse-ring {
+  0% { opacity: .65; transform: scale(.75); transform-origin: center; }
+  70%, 100% { opacity: 0; transform: scale(1.55); transform-origin: center; }
+}
+
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(244 201 165 / .45); }
+  50% { box-shadow: 0 0 0 7px rgb(244 201 165 / 0); }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 1px;
+  content: '';
+  background: #811710;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.button-lift {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.button-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgb(72 19 14 / .22);
+}
+
+.reveal-up { animation: reveal-up 700ms cubic-bezier(.2,.8,.2,1) both; }
+.reveal-delay-1 { animation-delay: 100ms; }
+.reveal-delay-2 { animation-delay: 200ms; }
+.reveal-delay-3 { animation-delay: 300ms; }
+.hero-product { animation: product-float 6s ease-in-out infinite; }
+.hero-glow { animation: glow-drift 9s ease-in-out infinite; }
+.status-pulse { animation: status-pulse 2s ease-out infinite; }
+.map-pulse { animation: pulse-ring 1.8s ease-out infinite; }
+.model-enter { animation: reveal-up 380ms ease-out both; }
+.modal-backdrop { animation: reveal-up 180ms ease-out both; }
+.modal-card { animation: modal-in 280ms cubic-bezier(.2,.8,.2,1) both; }
+
+.product-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(125deg, transparent 25%, rgb(255 255 255 / .5) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 650ms ease;
+}
+
+.product-card:hover::before {
+  transform: translateX(120%);
+}
